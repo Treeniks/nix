@@ -35,47 +35,20 @@ let
 
   userKeymaps = [
     {
-      context = "(VimControl && !menu)";
-      bindings = {
-        k = [
-          "vim::Up"
-          {
-            display_lines = true;
-          }
-        ];
-      };
-    }
-    {
-      context = "(VimControl && !menu)";
-      bindings = {
-        j = [
-          "vim::Down"
-          {
-            display_lines = true;
-          }
-        ];
-      };
-    }
-    {
-      context = "(VimControl && !menu)";
-      bindings = {
-        "g k" = "vim::Up";
-      };
-    }
-    {
-      context = "(VimControl && !menu)";
-      bindings = {
-        "g j" = "vim::Down";
-      };
-    }
-    {
       bindings = {
         ctrl-tab = "pane::ActivateNextItem";
+        ctrl-shift-tab = "pane::ActivatePreviousItem";
       };
     }
     {
+      context = "VimControl && !menu";
       bindings = {
-        ctrl-shift-tab = "pane::ActivatePreviousItem";
+        /*nixfmt:disable*/
+        k = [ "vim::Up" { display_lines = true; } ];
+        j = [ "vim::Down" { display_lines = true; } ];
+        /*nixfmt:enable*/
+        "g k" = "vim::Up";
+        "g j" = "vim::Down";
       };
     }
     {
