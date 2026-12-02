@@ -1,5 +1,3 @@
-local all_modes = require('utils').all_modes
-
 vim.filetype.add({
     extension = {
         styx = 'styx',
@@ -82,7 +80,11 @@ vim.keymap.set({ 'n', 'v' }, '<leader>s', function()
 end, { desc = 'Multicursor Pattern' })
 
 -- normal mode alt keybind
-vim.keymap.set(all_modes, '<C-\'>', '<ESC>', { remap = true })
+-- all_modes but without 'c'
+vim.keymap.set({ 'n', 'i', 'x', 's', 'o', 't' }, "<C-'>", '<Esc>', { remap = true })
+-- Unfortunately remapping to Esc doesn't work while in the command line, as that will execute the
+-- command instead of just cancelling it. Hence we need to map to C-c in that case.
+vim.keymap.set('c', "<C-'>", '<C-c>')
 -- particularly useful when in term mode
 vim.keymap.set('t', '<C-\'>', function() vim.cmd('stopinsert') end)
 
