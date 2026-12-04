@@ -114,6 +114,7 @@
               "Mod+Q" = norepeat "window-close";
               "Mod+Shift+Q" = norepeat "window-kill";
 
+              "Mod+Return" = norepeat "spawn neovide";
               "Mod+Backspace" = norepeat "spawn neovide";
               "Mod+T" = norepeat "spawn kitty";
 
