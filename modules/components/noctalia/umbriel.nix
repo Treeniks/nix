@@ -47,7 +47,7 @@
               vrr = "fullscreen";
 
               bit_depth = 10;
-              hdr = "off";
+              hdr = "auto";
             };
 
             # Main Monitor
