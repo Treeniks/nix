@@ -3,16 +3,24 @@
   treeniks.discord = {
     includes = [ treeniks.pipewire.fuck-discord ];
 
-    homeManager = { pkgs, lib, ... }: {
+    homeManager =
+      {
+        config,
+        pkgs,
+        lib,
+        ...
+      }:
       # discord is only packaged for x86_64
-      programs.discord = lib.mkIf (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.discord) {
-        enable = true;
-        settings = {
-          "MINIMIZE_TO_TRAY" = false;
-          "OPEN_ON_STARTUP" = false;
+      lib.mkIf (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.discord) {
+        programs.discord = {
+          enable = true;
+          settings = {
+            "MINIMIZE_TO_TRAY" = false;
+            "OPEN_ON_STARTUP" = false;
+          };
         };
+        home.file."${config.xdg.configHome}/discord/settings.json".force = true;
       };
-    };
   };
 
   treeniks.pipewire.fuck-discord.nixos = { pkgs, lib, ... }: {
