@@ -8,6 +8,9 @@
       pkgs-stable = (import inputs.nixpkgs-stable { system = final.stdenv.hostPlatform.system; });
     in
     {
+      # filen-desktop broky otherwise
+      filen-desktop = prev.filen-desktop.override { electron = final.electron_43; };
+
       inherit (pkgs-weekly)
         # filen-desktop
         ;
