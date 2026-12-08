@@ -67,6 +67,13 @@
         julia
         pandoc
 
+        # ocaml
+        opam
+        autoconf
+        mercurial
+        rsync
+        which
+
         # nix
         nixfmt
         nixd
