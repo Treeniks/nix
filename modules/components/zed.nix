@@ -57,6 +57,57 @@ let
         alt-shift-f = "editor::Format";
       };
     }
+
+    # ctrl-' keybinds
+    # taking by searching for ctrl-[ in https://github.com/zed-industries/zed/blob/main/assets/keymaps/vim.json
+    {
+      context = "VimControl && !menu";
+      bindings = {
+        "ctrl-'" = "vim::SwitchToNormalMode";
+      };
+    }
+    {
+      context = "vim_mode == normal";
+      bindings = {
+        "ctrl-'" = "editor::Cancel";
+      };
+    }
+    {
+      context = "vim_mode == visual";
+      bindings = {
+        "ctrl-'" = "vim::SwitchToNormalMode";
+      };
+    }
+    {
+      context = "vim_mode == insert";
+      bindings = {
+        "ctrl-'" = "vim::NormalBefore";
+      };
+    }
+    {
+      context = "VimControl && vim_mode == helix_normal && !menu && !BufferSearchBar";
+      bindings = {
+        "ctrl-'" = "editor::Cancel";
+      };
+    }
+    {
+      context = "vim_mode == replace";
+      bindings = {
+        "ctrl-'" = "vim::NormalBefore";
+      };
+    }
+    {
+      context = "vim_mode == waiting";
+      bindings = {
+        "ctrl-'" = "vim::ClearOperators";
+      };
+    }
+    {
+      context = "vim_mode == operator";
+      bindings = {
+        "ctrl-'" = "vim::ClearOperators";
+      };
+    }
   ];
 in
 {
