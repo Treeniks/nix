@@ -34,6 +34,9 @@
         };
       };
 
+      programs.aerc.enable = true;
+      catppuccin.aerc.enable = true;
+
       home.packages = with pkgs; [
         # llvm
         llvm
