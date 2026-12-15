@@ -124,6 +124,7 @@
               "Mod+F" = norepeat "window-toggle-maximize";
               "Mod+Shift+F" = norepeat "window-toggle-fullscreen";
               "Mod+Ctrl+F" = norepeat "window-toggle-maximize-to-edges";
+              "Mod+W" = norepeat "column-toggle-tabbed";
 
               "Mod+H" = "window-focus-left";
               "Mod+J" = "window-focus-or-output-down";
