@@ -10,14 +10,18 @@ vim.api.nvim_create_autocmd('TermRequest', {
     nested = true,
     callback = function(event)
         if string.sub(event.data.sequence, 1, 4) == osc7_sequence then
-            -- remove the OSC 7 sequence
-            local dir = string.gsub(event.data.sequence, osc7_sequence, '')
-            -- NOTE this doesn't cover kitty's own OSC 7 message,
-            -- so this stops working while inside a kitty terminal
-            dir = vim.uri_to_fname(dir)
-            -- remove the hostname
-            dir = string.gsub(dir, '^/[^/]*', '')
+            local uri = vim.uri.parse(event.data.sequence:sub(5)) -- drop OSC7 sequence
+            if not uri or uri.scheme ~= 'file' then return end
+            if uri.host and not (
+                    uri.host == '' or
+                    uri.host == 'localhost' or
+                    uri.host == vim.uv.os_gethostname()
+                ) then
+                return
+            end
 
+            uri.host = nil
+            local dir = vim.uri.to_fname(uri)
             if vim.fn.isdirectory(dir) == 0 then return end
 
             vim.api.nvim_buf_set_var(event.buf, 'last_osc7_payload', dir)
