@@ -106,7 +106,7 @@
               "Mod+MouseBack" = "window-focus-left";
               "Mod+MouseForward" = "window-focus-right";
 
-              "Mod+B" = "overview-toggle";
+              "Mod+B" = norepeat "overview-toggle";
 
               "Mod+Space" = norepeat "spawn fuzzel";
               "Mod+Shift+Space" = norepeat "spawn noctalia msg panel-toggle launcher";
