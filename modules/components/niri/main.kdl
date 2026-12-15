@@ -10,7 +10,7 @@ binds {
     Mod+T           { spawn "kitty"; }
     Mod+G           { spawn "firefox"; }
 
-    Mod+D       { spawn "nemo"; }
+    Mod+D       { spawn "luciole"; }
     Mod+Space   { spawn "fuzzel"; }
     // not as fast and doesn't have ctrl+p/n out of the box
     // Mod+Space   { spawn "noctalia" "msg" "panel-toggle" "launcher"; }

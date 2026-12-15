@@ -117,7 +117,7 @@
               "Mod+Backspace" = norepeat "spawn neovide";
               "Mod+T" = norepeat "spawn kitty";
 
-              "Mod+D" = norepeat "spawn nemo";
+              "Mod+D" = norepeat "spawn luciole";
 
               "Mod+E" = norepeat "spawn noctalia msg panel-toggle session";
 

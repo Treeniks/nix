@@ -24,8 +24,8 @@
           # see https://mimetype.io/all-types
           # also check using `xdg-mime query filetype`
 
-          "inode/directory" = "nemo.desktop";
-          "application/x-gnome-saved-search" = "nemo.desktop";
+          "inode/directory" = "dev.noctalia.luciole.desktop";
+          "application/x-gnome-saved-search" = "dev.noctalia.luciole.desktop";
 
           "text/javascript" = editor;
           "text/markdown" = editor;
