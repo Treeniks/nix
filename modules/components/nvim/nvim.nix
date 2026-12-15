@@ -48,7 +48,9 @@
           catppuccin-nvim
           rose-pine
           tokyonight-nvim
-          nightfox-nvim
+          # doesn't build because of this module
+          # but the module never loads in practice, so we can just ignore it
+          (nightfox-nvim.overrideAttrs { nvimSkipModules = "nightfox.lib.vim.init"; })
           everforest
           kanagawa-nvim
           material-nvim

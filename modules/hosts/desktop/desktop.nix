@@ -135,7 +135,8 @@ in
         spotify
 
         kdePackages.kdenlive
-        teamspeak6-client
+        # broky and I don't really need it
+        # teamspeak6-client
         uxplay
 
         # game stuff
