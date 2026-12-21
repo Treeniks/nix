@@ -7,7 +7,23 @@
 {
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
 
-  boot.loader.systemd-boot.enable = true;
+  # boot.loader.systemd-boot.enable = true;
+  boot.loader.limine.enable = true;
+
+  # boot entrys
+  boot.loader.limine.extraEntries = ''
+    /Windows
+        protocol: efi
+        path: uuid(a39cb626-c35b-4fa0-b114-9d0f798d94d7):/EFI/Microsoft/Boot/bootmgfw.efi
+
+    /Arch Linux
+        protocol: efi
+        path: uuid(a270aae4-353d-4c89-a21b-ac36182ead1e):/EFI/systemd/systemd-bootx64.efi
+  '';
+  boot.loader.limine.extraConfig = ''
+    timeout: 20
+  '';
+
   boot.loader.efi.canTouchEfiVariables = false;
 
   boot.initrd.availableKernelModules = [
