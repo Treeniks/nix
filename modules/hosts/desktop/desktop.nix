@@ -36,6 +36,11 @@ in
 
       hardware.xpadneo.enable = true;
 
+      virtualisation.waydroid = {
+        enable = true;
+        package = pkgs.waydroid-nftables;
+      };
+
       # only for uplay
       # networking.firewall.enable = false;
       # services.avahi = {
