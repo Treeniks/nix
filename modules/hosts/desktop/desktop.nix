@@ -15,6 +15,10 @@ in
 
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
+      boot.extraModprobeConfig = ''
+        options cfg80211 ieee80211_regdom=DE
+      '';
+
       # cross compile the asahi install on laptop
       boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
@@ -49,6 +53,7 @@ in
         steam = {
           enable = true;
           dedicatedServer.openFirewall = true;
+          remotePlay.openFirewall = true;
           extraPackages = with pkgs; [
             gamescope
             gamemode
