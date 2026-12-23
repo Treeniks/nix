@@ -24,10 +24,7 @@ in
         inputs.apple-silicon.nixosModules.apple-silicon-support
       ];
 
-      my = {
-        niri.extraIncludes = [ "~/nix/modules/hosts/asahi/asahi.kdl" ];
-        greetd.niri.extraIncludes = [ ./asahi.kdl ];
-      };
+      my.niri.extraIncludes = [ "~/nix/modules/hosts/asahi/asahi.kdl" ];
 
       programs.hyprland.enable = lib.mkForce false;
 

@@ -47,9 +47,9 @@
     treeniks.pipewire
 
     treeniks.niri
-    treeniks.greetd.niri-regreet
 
     treeniks.noctalia
+    treeniks.noctalia-greeter
     treeniks.umbriel
     treeniks.luciole
 

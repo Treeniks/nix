@@ -24,10 +24,9 @@ in
 
       nixpkgs.config.rocmSupport = true;
 
-      my = {
-        niri.extraIncludes = [ "~/nix/modules/hosts/desktop/desktop.kdl" ];
-        greetd.niri.extraIncludes = [ ./desktop.kdl ];
-      };
+      my.niri.extraIncludes = [ "~/nix/modules/hosts/desktop/desktop.kdl" ];
+      services.displayManager.noctalia-greeter.settings.output.refresh_rate =
+        "HDMI-A-1:120; DP-1:300; DP-2:143.980";
 
       hardware.graphics = {
         enable = true;
