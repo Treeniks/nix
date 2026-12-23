@@ -8,7 +8,10 @@ in
   den.homes.${system}."suteki@${hostname}" = { };
 
   den.aspects."suteki@${hostname}" = {
-    includes = [ treeniks.suteki.gui ];
+    includes = [
+      treeniks.suteki.gui
+      treeniks.desktop-umbriel
+    ];
 
     nixos = { pkgs, ... }: {
       imports = [ ./_hardware.nix ];
