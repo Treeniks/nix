@@ -4,6 +4,7 @@
     treeniks.umbriel.noctalia
     treeniks.niri.noctalia
     treeniks.gtk.noctalia
+    treeniks.qt.noctalia
     treeniks.fuzzel.noctalia
     treeniks.kitty.noctalia
     treeniks.yazi.noctalia
@@ -44,6 +45,28 @@
         package = pkgs.adw-gtk3;
       };
     };
+  };
+
+  treeniks.qt.noctalia.homeManager = { pkgs, ... }: {
+    programs.noctalia.settings.theme.templates.builtin_ids = [ "qt" ];
+    home.packages = [ pkgs.kdePackages.qt6ct ];
+
+    qt = {
+      enable = true;
+      qt6ctSettings = {
+        Appearance = {
+          style = "Breeze";
+          custom_palette = true;
+          color_scheme_path = "~/.config/qt6ct/colors/noctalia.conf";
+          icon_theme = "Papirus-Dark";
+          standard_dialogs = "xdgdesktopportal";
+        };
+      };
+    };
+
+    # TODO: we also need to set QT_QPA_PLATFORMTHEME to "qt6ct".
+    # I currently do that in niri/umbriel configs but that's not ideal.
+    # We don't want to do this system-wide though as that breaks plasma.
   };
 
   treeniks.fuzzel.noctalia.homeManager = {
