@@ -2,6 +2,7 @@
 {
   treeniks.theme.noctalia.includes = [
     treeniks.umbriel.noctalia
+    treeniks.luciole.noctalia
     treeniks.niri.noctalia
     treeniks.gtk.noctalia
     treeniks.qt.noctalia
@@ -13,6 +14,10 @@
   treeniks.umbriel.noctalia.homeManager = {
     programs.noctalia.settings.theme.templates.builtin_ids = [ "umbriel" ];
     programs.umbriel.settings.include.optional.files = [ "~/.config/umbriel/noctalia.toml" ];
+  };
+
+  treeniks.luciole.noctalia.homeManager = {
+    programs.noctalia.settings.theme.templates.builtin_ids = [ "luciole" ];
   };
 
   treeniks.niri.noctalia = {
