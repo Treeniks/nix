@@ -9,6 +9,7 @@
     treeniks.fuzzel.noctalia
     treeniks.kitty.noctalia
     treeniks.yazi.noctalia
+    treeniks.btop.noctalia
   ];
 
   treeniks.umbriel.noctalia.homeManager = {
@@ -92,5 +93,9 @@
       dark = "noctalia";
       light = "noctalia";
     };
+  };
+
+  treeniks.btop.noctalia.homeManager = {
+    programs.noctalia.settings.theme.templates.builtin_ids = [ "btop" ];
   };
 }
