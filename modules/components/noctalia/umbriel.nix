@@ -5,10 +5,8 @@
       programs.umbriel.enable = true;
     };
 
-    homeManager = { pkgs, ... }: {
+    homeManager = {
       imports = [ inputs.umbriel.homeModules.default ];
-
-      home.packages = [ pkgs.animemode-umbriel ];
 
       programs.umbriel = {
         enable = true;

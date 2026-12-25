@@ -21,6 +21,8 @@
         })
       ];
 
+      home.packages = [ pkgs.animemode-umbriel ];
+
       programs.umbriel.settings = {
         output = {
           # TV
