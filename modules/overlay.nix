@@ -15,6 +15,8 @@
         # filen-desktop
         ;
       inherit (pkgs-stable)
+        # https://github.com/NixOS/nixpkgs/pull/607213
+        proton-vpn
         # brave
         # brave-origin
         ;
