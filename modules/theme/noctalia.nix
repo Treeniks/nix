@@ -59,6 +59,15 @@
 
     qt = {
       enable = true;
+
+      # # This effectively does nothing once the platform theme is set to qt6ct, as qt6ct controls it at that point.
+      # style.name = "Breeze";
+
+      # # TODO: We set QT_QPA_PLATFORMTHEME to "qt6ct" manually instead.
+      # # We currently do that in niri/umbriel configs but that's not ideal.
+      # # We don't want to do this system-wide though as that breaks plasma.
+      # platformTheme.name = "qt6ct";
+
       qt6ctSettings = {
         Appearance = {
           style = "Breeze";
@@ -70,9 +79,6 @@
       };
     };
 
-    # TODO: we also need to set QT_QPA_PLATFORMTHEME to "qt6ct".
-    # I currently do that in niri/umbriel configs but that's not ideal.
-    # We don't want to do this system-wide though as that breaks plasma.
   };
 
   treeniks.fuzzel.noctalia.homeManager = {
