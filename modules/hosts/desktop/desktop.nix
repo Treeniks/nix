@@ -120,11 +120,15 @@ in
 
       services.udev = {
         packages = [ pkgs.zsa-udev-rules ];
-        # WLMouse
-        # I think this one also requires the specific product id, either way it didn't work for me
+        # First Line: WLMouse
+        # I think this one also requires the specific product id, either way it didn't work for me.
         # SUBSYSTEM=="hidraw", ATTRS{idVendor}=="36a7", TAG+="uaccess"
+        #
+        # Second Line: Steam Frame
+        # Dongle power save hurts streaming stability. Matched by driver so port doesn't matter.
         extraRules = ''
           SUBSYSTEM=="hidraw", ATTRS{idVendor}=="36a7", MODE="0777"
+          ACTION=="add", SUBSYSTEM=="net", ENV{ID_NET_DRIVER}=="rtw89_8852cu", RUN+="${pkgs.iw}/bin/iw dev %k set power_save off"
         '';
       };
 
